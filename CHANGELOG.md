@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Expand the FAQ "Is lucash safe to give to an agent?" with the safety layers: the strong gate of `lsc`, `lsc --verify` with Z3, runtime contracts, package hashes, and `lsc --level` on an existing `.sh` file. The Guardrails for agents page lists each layer. The home page, that page, and llms.txt say that lucash checks the script, not what each command does, so run agents in a sandbox too.
 - Add docs pages for keywords, the standard library, tests with lest, and embedding the engine, so that material from the repository README has a home on lucash.org. The types page now lists `integer`. The contracts page shows the integer proof after a fractional counterexample.
 - Follow the newest lucash release in the docs: `lsc --verify` models `%` with a nonzero literal divisor that is not subnormal, `lsc` reports a call with too few or too many arguments when it can count the words, and a script can run a local `.wasm` program with `std:wasm`. The Guardrails page and llms.txt no longer list an extra argument as a miss. The home page FAQ now tells an extension package from `wasm-run`. A build from source needs Rust 1.95 or later.
 - Add a question to the home page: whether lucash is powerful enough for large programs. The answer tells about lanoda and the contracts that it proves, and links to its page.
