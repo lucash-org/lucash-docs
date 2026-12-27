@@ -165,7 +165,21 @@ $ lsc --verify scale.lsh
 scale.lsh:13:3: note: proven `requires replicas >= 1 && replicas <= 20` at call of `scale` (line 4) (exact reals, excluding runtime rounding and overflow)
 ```
 
-A proof uses exact real numbers. Thus `current < 20` is not sufficient, because it lets 19.5 in.
+A proof uses exact real numbers. Thus `current < 20` is not sufficient, because it lets 19.5 in. Change the clause on `scale_up` to `requires current >= 1 && current < 20` and run `lsc --verify scale.lsh` again. Z3 finds a fractional input that gives a fractional replica count:
+
+```console
+$ lsc --verify scale.lsh
+scale.lsh:13:3: error: cannot prove `requires replicas >= 1 && replicas <= 20` at call of `scale` (line 4) (exact reals); counterexample: current=(/ 39.0 2.0), next=(/ 41.0 2.0)
+```
+
+Keep that clause and change `current: number` to `current: integer`. The verifier then reports:
+
+```console
+$ lsc --verify scale.lsh
+scale.lsh:13:3: note: proven `requires replicas >= 1 && replicas <= 20` at call of `scale` (line 4) (exact reals, excluding runtime rounding and overflow)
+```
+
+This proves the range of the argument. It says nothing about what `./scale-service` does.
 
 An `ensures` clause works the same way. This function must return true when the replicas fit in the quota, but its condition uses `<` where it must use `<=`:
 
