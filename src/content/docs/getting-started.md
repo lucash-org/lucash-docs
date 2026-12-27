@@ -214,5 +214,9 @@ ln -s "$PWD/lucash/editors/vim" ~/.vim/pack/lucash/start/lucash
 - [Types](/docs/types/): name a type, use a union, and let `lsc` narrow a type.
 - [Data, loops, and blocks](/docs/data-and-blocks/): declare typed arrays and records, and write lucash expressions.
 - [Control flow](/docs/control-flow/): write `if` and `while` with lucash expressions.
+- [Keywords](/docs/keywords/): see each lucash keyword and the form that it adds to bash.
 - [Packages](/docs/packages/): import code from git repositories with `lv`.
+- [Standard library](/docs/standard-library/): import `std:cli`, `std:prof`, and `std:terms`.
+- [Tests](/docs/tests/): write tests with lest.
 - [Strict and strong files](/docs/levels/): let lucash refuse a file with type errors.
+- [Build with the engine](/docs/embedding/): embed the bash engine in a program.

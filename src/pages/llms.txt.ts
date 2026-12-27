@@ -21,6 +21,7 @@ import {
 const DOCS = [
   ["agents", "Guardrails for agents", "what lucash catches in the bash that an agent writes, before the run, with proofs, and during the run, and what it does not catch."],
   ["getting-started", "Getting started", "install lucash, lsc, lv, and lvx with Homebrew, the install script, a release archive, or cargo; add types to a bash deploy script; check it with lsc; and the vim package."],
+  ["keywords", "Keywords", "each lucash keyword, the form that it adds to bash, and --posix-bash."],
   ["typed-functions", "Typed functions", "typed signatures, optional parameters, functions without parameters, rest parameters, return values, and their checks."],
   ["typed-variables", "Typed variables", "types on local, declare, typeset, and readonly, and the check of each later assignment."],
   ["contracts", "Contracts", "requires and ensures clauses, result and status, how the runtime and lsc check them, and proofs with lsc --verify and Z3."],
@@ -29,8 +30,11 @@ const DOCS = [
   ["control-flow", "Control flow", "if and while with lucash expressions, one-line forms, and bash conditions."],
   ["modules", "Modules", "export, import, namespaces, imports for settings, imports in ~/.lucashrc, declaration files, command declarations, and std:wasm."],
   ["packages", "Packages", "gh: and git: imports, version ranges, needs, lucash.lock, lv and lvx, lv search, retract, lv lucash install, offline runs, the module proxy, and the checksum log."],
+  ["standard-library", "Standard library", "std:cli, std:prof, std:terms, and a link to std:wasm."],
+  ["tests", "Tests", "lest tests, the first package fetch, and lvx for each *.test.lsh file."],
   ["levels", "Strict and strong files", "levels, the strict and strong rules, lucash.toml, flags, LUCASH_LEVEL, --posix-bash, and # lsc-expect-error."],
   ["lsc", "lsc, the type checker", "usage, help and version, exit status, lsc --verify, CI, narrowing, and what lsc checks."],
+  ["embedding", "Build with the engine", "embed brush_core::Shell, and the crates of lucash."],
 ];
 
 export const GET: APIRoute = async () => {

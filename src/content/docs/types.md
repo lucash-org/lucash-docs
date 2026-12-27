@@ -21,7 +21,8 @@ function deploy(stage: Stage, server: Server) {
 deploy build '{"host":"web1","port":8080}'
 ```
 
-- The name is a bash variable name. It cannot be `string`, `number`, `boolean`, `null`, `any`, `unknown`, `block`, `true`, `false`, or `Record`.
+- The name is a bash variable name. It cannot be `string`, `number`, `integer`, `boolean`, `null`, `any`, `unknown`, `block`, `true`, `false`, or `Record`.
+- Use `integer` for a whole number. `lsc --verify` models integer parameters as integral values.
 - An alias can use only the aliases before it. An alias cannot refer to itself.
 - An error shows the type of an alias, not its name.
 
@@ -30,6 +31,7 @@ deploy build '{"host":"web1","port":8080}'
 | Form | Meaning |
 |---|---|
 | `string`, `number`, `boolean` | Text, a number, or `true` and `false` |
+| `integer` | An exact signed 128-bit decimal integer. Each integer is a number. |
 | `null` | No value |
 | `block` | The name of a function that a [block on a call](/docs/data-and-blocks/#blocks-on-calls) gives |
 | `"web1"`, `8080`, `true` | A literal type: one exact value |
@@ -53,6 +55,7 @@ A typed parameter, a typed variable, and a `const` or `var` with a type convert 
 |---|---|
 | `string` | Any text |
 | `number` | A decimal integer or decimal fraction, with an optional sign. Space before or after it does not count. |
+| `integer` | A signed decimal integer in the signed 128-bit range, with no decimal point. Leading and trailing space is ignored. |
 | `boolean` | `true` or `false` |
 | `null` | Empty text, and the text `null` |
 | A literal type | The exact text |
