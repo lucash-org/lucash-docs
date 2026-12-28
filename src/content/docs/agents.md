@@ -135,9 +135,7 @@ Before a public `gh:` package enters the cache, `sum.lucash.org` checks its hash
 
 ### Existing `.sh` files
 
-`lsc` has these flags: `--verify`, `--level LEVEL` (`off`, `basic`, `strict`, `strong`), `--help` or `-h`, and `--version` or `-V`. `LUCASH_LEVEL` sets a lowest level.
-
-To check an existing `.sh` file without an edit, run `lsc --level basic FILE.sh`, or `--level strict` or `--level strong`.
+To check an existing `.sh` file without an edit, run `lsc --level basic FILE.sh`, or `--level strict` or `--level strong`. `LUCASH_LEVEL` sets a lowest level.
 
 ### What lucash does not check
 
