@@ -6,6 +6,7 @@ import HomebrewStamp from "../components/HomebrewStamp.astro";
 import PlaygroundEmbed from "../components/PlaygroundEmbed.astro";
 import ReleaseStamp from "../components/ReleaseStamp.astro";
 import { buildCompat } from "../lib/build-compat";
+import { buildCiVersions } from "../lib/ci-versions";
 import { CASES_PATH, compatPercent, compatText, openAreas } from "../lib/compat";
 import { hallucinationOutput, hallucinationScript } from "../lib/agent-example";
 import { AGENT_PROMPT, AGENT_RULES, AGENT_RULES_URL } from "../lib/agent-prompt";
@@ -18,7 +19,7 @@ import {
   REPOSITORY_URL,
 } from "../lib/site";
 
-const compat = await buildCompat();
+const [compat, ciVersions] = await Promise.all([buildCompat(), buildCiVersions()]);
 const areas = compat ? openAreas(compat, 8) : [];
 
 const themes = { light: "github-light", dark: "github-dark" } as const;
@@ -38,12 +39,12 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: lucash-org/lucash-audit-action@v1.1.0
+      - uses: lucash-org/lucash-audit-action@${ciVersions.github}
         with:
           shellcheck: "true"`;
 
 const gitlabCi = `include:
-  - component: gitlab.com/lucash-org/lucash-ci/lucash@1.1.0
+  - component: gitlab.com/lucash-org/lucash-ci/lucash@${ciVersions.gitlab}
     inputs:
       shellcheck: true`;
 

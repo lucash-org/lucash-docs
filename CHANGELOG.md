@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Read the latest stable GitHub Action release and GitLab Catalog version at build time and refresh both CI examples after distribution CD. Use the last published versions if an API fails.
+
 - Add a shell static analysis section to the home page with GitHub Actions and GitLab CI/CD examples, optional ShellCheck, and the merged nvm fix that Lucash found.
 - Add docs pages for keywords, the standard library, tests with lest, and embedding the engine, so that material from the repository README has a home on lucash.org. The types page now lists `integer`. The contracts page shows the integer proof after a fractional counterexample.
 - Follow the newest lucash release in the docs: `lsc --verify` models `%` with a nonzero literal divisor that is not subnormal, `lsc` reports a call with too few or too many arguments when it can count the words, and a script can run a local `.wasm` program with `std:wasm`. The Guardrails page and llms.txt no longer list an extra argument as a miss. The home page FAQ now tells an extension package from `wasm-run`. A build from source needs Rust 1.95 or later.
