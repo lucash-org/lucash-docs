@@ -23,6 +23,30 @@ const areas = compat ? openAreas(compat, 8) : [];
 
 const themes = { light: "github-light", dark: "github-dark" } as const;
 
+const githubCi = `name: Lucash shell static analysis
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+  attestations: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: lucash-org/lucash-audit-action@v1.0.1
+        with:
+          shellcheck: "true"`;
+
+const gitlabCi = `include:
+  - component: gitlab.com/lucash-org/lucash-ci/lucash@1.0.0
+    inputs:
+      shellcheck: true`;
+
 const checks = [
   {
     title: "Before it runs",
@@ -151,6 +175,28 @@ const faqJson = {
         <Code code={hallucinationScript} lang="bash" themes={themes} />
         <Code code={hallucinationOutput} lang="console" themes={themes} wrap />
       </PlaygroundEmbed>
+    </div>
+  </section>
+
+  <section id="ci" class="scroll-mt-16 border-b border-line bg-card" aria-labelledby="ci-heading">
+    <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
+      <h2 id="ci-heading" class="text-3xl font-bold tracking-tight">Lucash shell static analysis in CI</h2>
+      <p class="mt-3 max-w-3xl text-muted">Find hidden bugs in the shell scripts you already have. Lucash uses the file extension or shebang to find the sh, Bash, and Lucash scripts that Git tracks. It checks them but does not run them. It also checks types in typed scripts. You do not need to rewrite Bash scripts to check them. You can add ShellCheck to the same job.</p>
+      <p class="mt-4 max-w-3xl text-muted"><span class="font-semibold text-fg">A real bug in nvm:</span> Lucash found seven missing <code class="font-mono">local</code> declarations. Even <code class="font-mono">nvm --help</code> could silently change variables in the caller's shell. <a href="https://github.com/nvm-sh/nvm/pull/4060" class="font-semibold text-accent hover:underline">See the merged fix →</a></p>
+      <div class="mt-8 grid min-w-0 grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="min-w-0">
+          <h3 class="font-semibold">GitHub Actions</h3>
+          <p class="mt-1 mb-3 break-all font-mono text-xs text-muted">.github/workflows/lucash.yml</p>
+          <Code code={githubCi} lang="yaml" themes={themes} />
+          <p class="mt-3 text-sm"><a href="https://github.com/marketplace/actions/lucash-shell-static-analysis" class="text-accent hover:underline">GitHub Marketplace →</a></p>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-semibold">GitLab CI/CD</h3>
+          <p class="mt-1 mb-3 break-all font-mono text-xs text-muted">.gitlab-ci.yml</p>
+          <Code code={gitlabCi} lang="yaml" themes={themes} />
+          <p class="mt-3 text-sm"><a href="https://gitlab.com/explore/catalog/lucash-org/lucash-ci" class="text-accent hover:underline">GitLab CI/CD Catalog →</a></p>
+        </div>
+      </div>
     </div>
   </section>
 
