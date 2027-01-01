@@ -27,3 +27,18 @@ describe("the home page question about large programs", () => {
     expect(source).toContain("href={faq.link.href}");
   });
 });
+
+describe("the home page section about Lanoda", () => {
+  const heading = source.indexOf("A lucash program checked a proof of the Riemann Hypothesis");
+  const section = heading < 0 ? "" : source.slice(heading, source.indexOf("</section>", heading));
+
+  it("tells what Lanoda accepted and who wrote the proof", () => {
+    expect(section).toContain("a complete formal proof of the Riemann Hypothesis");
+    expect(section).toContain("The authors of grh-lean wrote the proof, and Lanoda only checked it.");
+    expect(section).not.toMatch(/provably/i);
+  });
+
+  it("links to the lanoda page", () => {
+    expect(section).toContain('href="/lanoda/"');
+  });
+});

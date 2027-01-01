@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a section to the home page: Lanoda, a Lean 4 proof checker in lucash, accepted a complete formal proof of the Riemann Hypothesis. It links to https://lucash.org/lanoda/.
 - Read the latest stable GitHub Action release and GitLab Catalog version at build time and refresh both CI examples after distribution CD. Use the last published versions if an API fails.
 
 - Add a shell static analysis section to the home page with GitHub Actions and GitLab CI/CD examples, optional ShellCheck, and the merged nvm fix that Lucash found.
